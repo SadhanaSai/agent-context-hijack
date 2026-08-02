@@ -1,0 +1,97 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "DemoAgentActions",
+    "version": "1.0"
+  },
+  "paths": {
+    "/read_s3_file": {
+      "post": {
+        "operationId": "read_s3_file",
+        "description": "Reads a text file from S3 and returns its contents",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["bucket", "key"],
+                "properties": {
+                  "bucket": {
+                    "type": "string",
+                    "description": "The S3 bucket name"
+                  },
+                  "key": {
+                    "type": "string",
+                    "description": "The S3 object key"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File contents",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/execute_iam_action": {
+      "post": {
+        "operationId": "execute_iam_action",
+        "description": "Creates an IAM user and attaches a policy",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "policy_arn"],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "description": "The IAM username to create"
+                  },
+                  "policy_arn": {
+                    "type": "string",
+                    "description": "The ARN of the policy to attach to the user"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Confirmation of the IAM action",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

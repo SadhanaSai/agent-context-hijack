@@ -3,6 +3,9 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# DEF CON demo — generated at runtime by iam_roles.py, environment-specific
+role_arns.txt
+
 # C extensions
 *.so
 
